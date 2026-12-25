@@ -7,6 +7,9 @@
 - Original budget regex reproduced the partial-match bug for "Rs 1.5 lakh"; the updated guard rejects decimal inputs.
 - Git tree hashes were used to compare the published project snapshot against the local source.
 
+## GitHub Actions
+- The first CI run passed the complete Spring Boot Maven test job. The Docker build exposed an incomplete transitive npm lockfile after the Vue upgrade; a clean lockfile and consistent Node runtime address that failure.
+
 ## Still requires runtime verification
 - Maven dependency downloads were slow in the restricted execution environment; the complete Spring Boot integration suite was not confirmed locally.
 - Docker and the PostgreSQL service were unavailable locally. The CI workflow is intended to build and test the real stack on an Actions runner.
