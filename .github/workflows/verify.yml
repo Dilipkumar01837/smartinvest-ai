@@ -1,0 +1,35 @@
+name: Verify assessment
+on:
+  push:
+  pull_request:
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - run: mvn -B test
+        working-directory: backend
+  full-stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start PostgreSQL, Spring Boot and Nuxt
+        run: docker compose up --build -d --wait --wait-timeout 180
+      - name: Test actual PostgreSQL-backed HTTP responses
+        run: |
+          curl -fsS http://localhost:3000/api/opportunities | jq -e 'length == 3 and .[0].unitPrice == 25000 and .[1].unitsLeft == 3 and .[2].returnMax == 30'
+          curl -fsS -H 'Content-Type: application/json' -d '{"amount":1000000}' http://localhost:3000/api/budget | jq -e '.[1].units == 3 and .[1].remaining == 850000'
+          curl -fsS -H 'Content-Type: application/json' -d '{"question":"Can I sell whisky early?"}' http://localhost:3000/api/ask | jq -e '.sources == ["OPP-102"] and (.answer | contains("No early exit"))'
+          curl -fsS --retry 10 --retry-connrefused http://localhost:3000/ | grep -q 'Bengaluru Cold Storage Fund'
+      - name: Stack logs
+        if: failure()
+        run: docker compose logs
+      - name: Stop containers
+        if: always()
+        run: docker compose down -v
