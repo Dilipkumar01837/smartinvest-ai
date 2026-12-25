@@ -30,6 +30,8 @@ public class AnalysisService {
             || (o.id().equals("OPP-103") && (q.contains("film") || q.contains("movie")))).toList();
     }
     static OptionalLong budgetAmount(String q) {
+        // Reject decimals instead of interpreting a partial match as the entire budget.
+        if (Pattern.compile("\\d\\.\\d").matcher(q).find()) return OptionalLong.empty();
         Matcher m = Pattern.compile("(?:₹|rs\\.?\\s*|inr\\s*)(\\d[\\d,]*)(?:\\s*(lakh|lac|k)\\b)?|\\b(\\d[\\d,]*)\\s*(lakh|lac|k)\\b").matcher(q);
         if (!m.find()) return OptionalLong.empty();
         try {
