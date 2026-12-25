@@ -1,1 +1,1 @@
-{"name":"smartinvest-ui","private":true,"type":"module","scripts":{"dev":"nuxt dev","build":"nuxt build","preview":"nuxt preview"},"dependencies":{"nuxt":"3.21.1","vue":"3.5.26","vue-router":"4.6.4"}}
+{"name":"smartinvest-ui","private":true,"type":"module","scripts":{"dev":"nuxt dev","build":"nuxt build","preview":"nuxt preview"},"dependencies":{"nuxt":"3.21.1","vue":"3.5.48","vue-router":"4.6.4"}}
