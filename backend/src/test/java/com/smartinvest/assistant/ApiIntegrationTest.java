@@ -28,6 +28,9 @@ class ApiIntegrationTest {
     @Test void invalidBudget() throws Exception {
         mvc.perform(post("/api/budget").contentType("application/json").content("{\"amount\":-1}")).andExpect(status().isBadRequest());
     }
+    @Test void decimalBudgetRejected() throws Exception {
+        mvc.perform(post("/api/budget").contentType("application/json").content("{\"amount\":10000.5}")).andExpect(status().isBadRequest());
+    }
     @Test void comparisonPreservesCaveats() throws Exception {
         mvc.perform(post("/api/ask").contentType("application/json").content("{\"question\":\"Compare all three opportunities\"}"))
           .andExpect(status().isOk()).andExpect(jsonPath("$.sources.length()").value(3))

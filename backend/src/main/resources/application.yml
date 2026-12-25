@@ -8,6 +8,7 @@ spring:
   jackson:
     deserialization:
       fail-on-unknown-properties: true
+      accept-float-as-int: false
 assistant:
   api-key: ${AI_API_KEY:}
   base-url: ${AI_BASE_URL:https://api.openai.com/v1}
